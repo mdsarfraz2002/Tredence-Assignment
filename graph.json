@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {"id": "split", "label": "Split text", "tool_id": "split_text"},
+    {"id": "summarize", "label": "Summarize chunks", "tool_id": "summarize_chunks"},
+    {"id": "merge", "label": "Merge", "tool_id": "merge_summaries"},
+    {"id": "refine", "label": "Refine", "tool_id": "refine_summary"}
+  ],
+  "edges": [
+    {"from": "$start", "to": "split"},
+    {"from": "split", "to": "summarize"},
+    {"from": "summarize", "to": "merge"},
+    {"from": "merge", "to": "refine"},
+    {"from": "refine", "to": "$end", "cond": {"path": "summary_len", "op": "le", "value": 700}, "priority": 10},
+    {"from": "refine", "to": "refine", "cond": {"path": "summary_len", "op": "gt", "value": 700}, "priority": 0}
+  ]
+}
